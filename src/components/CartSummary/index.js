@@ -1,27 +1,40 @@
+import Popup from 'reactjs-popup'
+
+import Payment from '../Payment'
+
 import CartContext from '../../context/CartContext'
+
 import './index.css'
 
 const CartSummary = () => (
   <CartContext.Consumer>
     {value => {
       const {cartList} = value
-
-      const totalItems = cartList.reduce((sum, item) => sum + item.quantity, 0)
-      const totalAmount = cartList.reduce(
-        (sum, item) => sum + item.price * item.quantity,
+      const items = cartList.length
+      const totalPrice = cartList.reduce(
+        (acc, item) => acc + item.quantity * item.price,
         0,
       )
-
       return (
-        <div className="cart-summary">
-          <h1 className="order">
-            Order Total: <span className="total">Rs {totalAmount}/-</span>
-          </h1>
+        <div className="cart-summary-container">
+          <div className="cart-summary-card">
+            <h1 className="cart-items-total-price">
+              Order Total: <span>RS {totalPrice}/-</span>
+            </h1>
+            <p className="cart-items-count">{items} Items in cart</p>
 
-          <p className="order">{totalItems} items in cart</p>
-          <button type="button" className="btn">
-            Checkout
-          </button>
+            <Popup
+              modal
+              trigger={
+                <button className="checkout-btn" type="button">
+                  Checkout
+                </button>
+              }
+              position="top left"
+            >
+              {close => <Payment close={close} />}
+            </Popup>
+          </div>
         </div>
       )
     }}
